@@ -1,0 +1,7 @@
+# Per-user data: settings, sign-in tokens, keys, cache and logs. Never commit.
+data/
+data-*/
+*.log
+
+# Optional bundled rclone binary
+bin/
