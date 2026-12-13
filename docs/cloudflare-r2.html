@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloudflare R2 &middot; Cloud Drive</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#1a73e8"><circle cx="9" cy="20" r="7"/><circle cx="16.5" cy="13.5" r="8.5"/><circle cx="23" cy="18" r="7"/><rect x="9" y="18" width="14" height="9"/></g><rect x="10" y="21" width="12" height="3" rx="1.5" fill="#fff"/></svg> Cloud Drive</a>
+    <nav class="nav">
+      <a href="install.html">Install</a>
+      <a class="active" href="getting-started.html">Docs</a>
+      <a class="hide-sm" href="faq.html">FAQ</a>
+      <a href="https://github.com/trazhub/cloud-drive">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="sidebar">
+      <h4>Start</h4>
+      <ul>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="getting-started.html">Getting started</a></li>
+</ul>
+      <h4>Storage</h4>
+      <ul>
+        <li><a href="google-drive.html">Google Drive</a></li>
+        <li><a class="active" href="cloudflare-r2.html">Cloudflare R2</a></li>
+        <li><a href="google-cloud-storage.html">Google Cloud Storage</a></li>
+</ul>
+      <h4>Using it</h4>
+      <ul>
+        <li><a href="multiple-drives.html">Multiple drives</a></li>
+        <li><a href="performance.html">Performance & tuning</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+</ul>
+      <h4>Help</h4>
+      <ul>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contributing.html">Contributing</a></li>
+      </ul>
+  </aside>
+  <main class="content">
+<h1>Cloudflare R2</h1>
+<p class="subtitle">S3-compatible object storage with no download fees, and the fastest option in Cloud Drive.</p>
+
+<p>R2 has no per-user API rate limit like Google Drive, so Cloud Drive reads it with <b>8 parallel streams</b>.
+Downloading from R2 is free; you pay only for storage and requests. See <a href="https://developers.cloudflare.com/r2/pricing/">R2 pricing</a>.</p>
+
+<h2>Set up R2</h2>
+<ol>
+  <li>In the <a href="https://dash.cloudflare.com/">Cloudflare dashboard</a>, open <b>R2 Object Storage</b>. The first time, you need to enable R2 for your account.</li>
+  <li>Click <b>Create bucket</b> and give it a name, for example <i>my-files</i>.</li>
+  <li>Back on the R2 overview, open <b>Manage R2 API Tokens</b> (or <b>API, then Manage API tokens</b>), then <b>Create API token</b>:
+    <ul>
+      <li>Permissions: <b>Object Read &amp; Write</b></li>
+      <li>Scope: <b>Apply to specific buckets only</b>, then choose your bucket</li>
+    </ul>
+  </li>
+  <li>Copy the <b>Access Key ID</b> and <b>Secret Access Key</b>. The secret is shown only once.</li>
+  <li>Copy your <b>Account ID</b>. It's shown on the R2 overview page, and it's also part of the S3 endpoint URL <code>https://&lt;account-id&gt;.r2.cloudflarestorage.com</code>.</li>
+</ol>
+
+<h2>Connect in the app</h2>
+<ol>
+  <li>Select <b>Cloudflare R2</b>.</li>
+  <li>Enter the <b>bucket name</b>, <b>Account ID</b>, <b>Access key ID</b> and <b>Secret access key</b>.
+    For the account ID you can also paste the whole endpoint URL; the app picks the ID out of it.</li>
+  <li>Click <b>Connect R2</b>. The app saves the keys and checks them by listing the bucket.</li>
+</ol>
+<p>If the check fails, the app shows the error. Usually it's a typo in a key, or the token doesn't have access to that bucket.</p>
+
+<h2>Run R2 next to Google Drive</h2>
+<p>Cloud Drive ships a second launcher, <code>Cloud Drive R2.vbs</code>, that runs a separate R2 drive on <code>R:</code> with its own settings.
+Both can be mounted at the same time. See <a href="multiple-drives.html">Multiple drives</a>.</p>
+
+<h2>Good to know</h2>
+<ul>
+  <li>Folder listings refresh every minute, because S3 storage doesn't push change notifications.</li>
+  <li>Large uploads are sent in 64&nbsp;MB parts, 4 at a time.</li>
+  <li>R2 has no trash: files you delete are gone. Turn on <a href="https://developers.cloudflare.com/r2/buckets/object-lifecycles/">bucket lifecycle rules</a> or keep backups if that matters.</li>
+</ul>
+<nav class="pager"><a href="google-drive.html"><small>Previous</small>Google Drive</a><a class="next" href="google-cloud-storage.html"><small>Next</small>Google Cloud Storage</a></nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Cloud Drive &middot; MIT License &middot; built on <a href="https://rclone.org">rclone</a> and <a href="https://winfsp.dev">WinFsp</a></span>
+    <span><a href="https://github.com/trazhub/cloud-drive/edit/main/website/pages/cloudflare-r2.html">Edit this page</a> &middot; <a href="https://github.com/trazhub/cloud-drive/issues">Report an issue</a></span>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

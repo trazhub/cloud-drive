@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Drive &middot; Cloud Drive</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#1a73e8"><circle cx="9" cy="20" r="7"/><circle cx="16.5" cy="13.5" r="8.5"/><circle cx="23" cy="18" r="7"/><rect x="9" y="18" width="14" height="9"/></g><rect x="10" y="21" width="12" height="3" rx="1.5" fill="#fff"/></svg> Cloud Drive</a>
+    <nav class="nav">
+      <a href="install.html">Install</a>
+      <a class="active" href="getting-started.html">Docs</a>
+      <a class="hide-sm" href="faq.html">FAQ</a>
+      <a href="https://github.com/trazhub/cloud-drive">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="sidebar">
+      <h4>Start</h4>
+      <ul>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="getting-started.html">Getting started</a></li>
+</ul>
+      <h4>Storage</h4>
+      <ul>
+        <li><a class="active" href="google-drive.html">Google Drive</a></li>
+        <li><a href="cloudflare-r2.html">Cloudflare R2</a></li>
+        <li><a href="google-cloud-storage.html">Google Cloud Storage</a></li>
+</ul>
+      <h4>Using it</h4>
+      <ul>
+        <li><a href="multiple-drives.html">Multiple drives</a></li>
+        <li><a href="performance.html">Performance & tuning</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+</ul>
+      <h4>Help</h4>
+      <ul>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contributing.html">Contributing</a></li>
+      </ul>
+  </aside>
+  <main class="content">
+<h1>Google Drive</h1>
+<p class="subtitle">Mount your whole Google Drive, including large Google One plans. Use your own client ID for full speed.</p>
+
+<h2>Why you need your own client ID</h2>
+<p>Every app that talks to Google Drive identifies itself with a <b>client ID</b>. rclone has a built-in one, but it's shared by every rclone user in the world.
+Google throttles it heavily. Many requests fail with <code>403 rateLimitExceeded</code>, so even listing a folder can take a minute and freeze File Explorer.</p>
+<p>Your own client ID gets its own quota, which is far more than one person can use.
+It's free, takes about five minutes, and you only do it once.</p>
+<div class="note"><p>Without your own ID, Cloud Drive still works: it switches to a careful single-stream mode and fails fast so Explorer stays usable. It's much slower, though.</p></div>
+
+<h2>Create your client ID</h2>
+<ol>
+  <li>Open <a href="https://console.cloud.google.com/">console.cloud.google.com</a> and sign in with the Google account whose Drive you want to mount.</li>
+  <li>Create a project: click the project picker at the top, then <b>New project</b>. Name it, for example, <i>cloud-drive</i>, and click <b>Create</b>. Then select the new project.</li>
+  <li>Go to <b>APIs &amp; Services, then Library</b>, search for <b>Google Drive API</b> and click <b>Enable</b>.</li>
+  <li>Go to <b>APIs &amp; Services, then OAuth consent screen</b> (called <i>Google Auth Platform</i> in newer consoles):
+    <ul>
+      <li>App name: anything, for example <i>Cloud Drive</i>. Support email: your email.</li>
+      <li>Audience: <b>External</b>.</li>
+      <li>Under <b>Test users</b>, click <b>Add users</b> and add your own Google address. Save.</li>
+    </ul>
+  </li>
+  <li>Go to <b>Clients</b> (or <b>Credentials, then Create credentials, then OAuth client ID</b>). For application type, choose <b>Desktop app</b>, then click <b>Create</b>.</li>
+  <li>Copy the <b>Client ID</b> and <b>Client secret</b>.</li>
+</ol>
+
+<h2>Connect in the app</h2>
+<ol>
+  <li>Select <b>Google Drive</b>.</li>
+  <li>Paste the client ID and client secret.</li>
+  <li>Click <b>Connect account</b>. A browser window opens. Choose your account.</li>
+  <li>Google warns <i>"Google hasn't verified this app"</i>. That's expected for your own private app: click <b>Continue</b>, then <b>Continue</b> again to allow access.</li>
+  <li>The app shows <b>Connected.</b> in green.</li>
+</ol>
+<div class="tip"><p>If the drive is mounted while you change the client ID, the app shows <i>"New client ID not active yet"</i>. Unmount, click <b>Connect account</b>, then mount again.</p></div>
+
+<h2>Testing mode and the 7-day sign-in</h2>
+<p>Your OAuth app stays in <b>Testing</b>, which is fine for personal use. The only catch: Google expires sign-ins of Testing apps after about <b>7 days</b>.
+When the drive suddenly can't load anything, click <b>Connect account</b> and sign in again.</p>
+<p>Publishing the app to <i>In production</i> removes the limit. Google then asks for a home page and privacy policy, and for the full Drive scope it may require verification. Most people stay in Testing.</p>
+
+<h2>Good to know</h2>
+<ul>
+  <li><b>Google Docs, Sheets and Slides</b> appear as exported files (for example <code>.docx</code>), not as live documents.</li>
+  <li><b>Changes from other devices</b> show up within about 15 seconds. The app polls Google for changes.</li>
+  <li><b>Shared drives</b> aren't selectable in the app yet; it mounts <i>My Drive</i>.</li>
+  <li>Google limits the speed of each single download, so expect about 10–13&nbsp;MB/s for a file that isn't cached, whatever your connection.</li>
+</ul>
+<nav class="pager"><a href="getting-started.html"><small>Previous</small>Getting started</a><a class="next" href="cloudflare-r2.html"><small>Next</small>Cloudflare R2</a></nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Cloud Drive &middot; MIT License &middot; built on <a href="https://rclone.org">rclone</a> and <a href="https://winfsp.dev">WinFsp</a></span>
+    <span><a href="https://github.com/trazhub/cloud-drive/edit/main/website/pages/google-drive.html">Edit this page</a> &middot; <a href="https://github.com/trazhub/cloud-drive/issues">Report an issue</a></span>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

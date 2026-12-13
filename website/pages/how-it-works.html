@@ -1,0 +1,47 @@
+<h1>How it works</h1>
+<p class="subtitle">What runs on your PC, and where your data goes.</p>
+
+<div class="flow" style="margin:28px 0">
+  <div class="node"><b>Your apps</b><span>Explorer, VLC…</span></div>
+  <div class="arrow">&rarr;</div>
+  <div class="node"><b>WinFsp</b><span>file-system driver</span></div>
+  <div class="arrow">&rarr;</div>
+  <div class="node"><b>rclone mount</b><span>VFS cache</span></div>
+  <div class="arrow">&rarr;</div>
+  <div class="node"><b>Cloud API</b><span>HTTPS</span></div>
+</div>
+
+<h2>The pieces</h2>
+<table>
+  <tr><th>Part</th><th>Role</th></tr>
+  <tr><td><b>Cloud Drive</b> (<code>CloudDrive.ps1</code>)</td><td>A WinForms tray app in Windows PowerShell. It installs the dependencies, runs sign-in, builds the rclone command, starts and stops the mount, and shows live status.</td></tr>
+  <tr><td><b><a href="https://winfsp.dev">WinFsp</a></b></td><td>A Windows driver that lets a normal program act as a file system. It's what makes the drive letter appear.</td></tr>
+  <tr><td><b><a href="https://rclone.org">rclone</a></b></td><td>Talks to Google Drive, GCS or S3/R2, and keeps the on-disk cache (<code>rclone mount</code> with <code>--vfs-cache-mode full</code>).</td></tr>
+</table>
+
+<h2>Lifecycle</h2>
+<ol>
+  <li><b>Connect:</b> the app runs <code>rclone config create</code>. For Google that opens the browser for OAuth. For R2 it saves the keys and test-lists the bucket.</li>
+  <li><b>Mount:</b> the app starts <code>rclone mount</code> hidden, with the tuned flags and a remote-control API on <code>127.0.0.1</code>. The API is protected by a random password created on first run.</li>
+  <li><b>Status:</b> every 1.5 s the app asks rclone (<code>core/stats</code>, <code>vfs/stats</code>) for speed, cache use and pending uploads.</li>
+  <li><b>Unmount:</b> the app sends <code>core/quit</code>, so rclone shuts down cleanly. Uploads that aren't finished stay in the cache and resume on the next mount.</li>
+  <li><b>Re-attach:</b> if the app restarts while a mount is still running, it finds it through the control API and takes over.</li>
+</ol>
+
+<h2>Files on your PC</h2>
+<table>
+  <tr><th>Path</th><th>Contents</th></tr>
+  <tr><td><code>data\settings.json</code></td><td>App settings, including the client secret or R2 keys</td></tr>
+  <tr><td><code>data\rclone.conf</code></td><td>rclone remote: the OAuth token or keys</td></tr>
+  <tr><td><code>data\cache\</code></td><td>Cached file contents and metadata (default location)</td></tr>
+  <tr><td><code>data\mount.log</code>, <code>connect.log</code></td><td>Logs. The mount log is cleared when it passes 10&nbsp;MB.</td></tr>
+</table>
+<p>Other profiles use <code>data-&lt;profile&gt;\</code>. Nothing is written to the registry, except the optional Startup shortcut.</p>
+
+<h2>Security</h2>
+<ul>
+  <li>No telemetry, no servers of ours. Network traffic goes only to your storage provider (and to GitHub/winget when you install or update).</li>
+  <li>Tokens and keys are stored in plain text in the <code>data</code> folder, the same as rclone's own config, and protected by your Windows account. Don't share that folder.</li>
+  <li>The control API only listens on <code>127.0.0.1</code> and needs the generated password.</li>
+  <li>For Google, the OAuth client is <i>yours</i>, in your own Google Cloud project. No third party gets access to your Drive.</li>
+</ul>

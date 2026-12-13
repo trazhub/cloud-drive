@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install &middot; Cloud Drive</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#1a73e8"><circle cx="9" cy="20" r="7"/><circle cx="16.5" cy="13.5" r="8.5"/><circle cx="23" cy="18" r="7"/><rect x="9" y="18" width="14" height="9"/></g><rect x="10" y="21" width="12" height="3" rx="1.5" fill="#fff"/></svg> Cloud Drive</a>
+    <nav class="nav">
+      <a href="install.html">Install</a>
+      <a class="active" href="getting-started.html">Docs</a>
+      <a class="hide-sm" href="faq.html">FAQ</a>
+      <a href="https://github.com/trazhub/cloud-drive">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="sidebar">
+      <h4>Start</h4>
+      <ul>
+        <li><a class="active" href="install.html">Install</a></li>
+        <li><a href="getting-started.html">Getting started</a></li>
+</ul>
+      <h4>Storage</h4>
+      <ul>
+        <li><a href="google-drive.html">Google Drive</a></li>
+        <li><a href="cloudflare-r2.html">Cloudflare R2</a></li>
+        <li><a href="google-cloud-storage.html">Google Cloud Storage</a></li>
+</ul>
+      <h4>Using it</h4>
+      <ul>
+        <li><a href="multiple-drives.html">Multiple drives</a></li>
+        <li><a href="performance.html">Performance & tuning</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+</ul>
+      <h4>Help</h4>
+      <ul>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contributing.html">Contributing</a></li>
+      </ul>
+  </aside>
+  <main class="content">
+<h1>Install</h1>
+<p class="subtitle">One command in PowerShell. No admin rights needed for the app itself.</p>
+
+<h2>Quick install</h2>
+<p>Open <b>PowerShell</b>: press <kbd>Win</kbd>, type <i>PowerShell</i> and press Enter. Then paste:</p>
+<pre><code>irm https://raw.githubusercontent.com/trazhub/cloud-drive/main/install.ps1 | iex</code></pre>
+<p>The installer:</p>
+<ol>
+  <li>Downloads the latest version into <code>%LOCALAPPDATA%\CloudDrive</code>.</li>
+  <li>Installs <a href="https://rclone.org">rclone</a> and <a href="https://winfsp.dev">WinFsp</a> with <code>winget</code> if they're missing. WinFsp is a driver, so Windows shows one admin prompt for it.</li>
+  <li>Adds <b>Cloud Drive</b> to the Start Menu.</li>
+  <li>Starts the app.</li>
+</ol>
+<div class="tip"><p>You can <a href="https://github.com/trazhub/cloud-drive/blob/main/install.ps1">read install.ps1</a> before you run it. It's about 90 lines.</p></div>
+
+<h2>Requirements</h2>
+<ul>
+  <li>Windows 10 or 11, 64-bit</li>
+  <li>Windows PowerShell 5.1 (built into Windows)</li>
+  <li>winget (App Installer), which most Windows 10/11 PCs already have. Without it, install rclone and WinFsp by hand.</li>
+  <li>A few GB of free disk space for the cache (an SSD is best)</li>
+</ul>
+
+<h2>Update</h2>
+<p>Run the same command again. It replaces the app files and keeps your settings, sign-in and cache (the <code>data</code> folders).
+If Cloud Drive is running, exit it from the tray and open it again to use the new version.</p>
+
+<h2>Install somewhere else</h2>
+<p>Set <code>CLOUDDRIVE_DIR</code> first:</p>
+<pre><code>$env:CLOUDDRIVE_DIR = 'D:\Apps\CloudDrive'
+irm https://raw.githubusercontent.com/trazhub/cloud-drive/main/install.ps1 | iex</code></pre>
+
+<h2>Manual install (portable)</h2>
+<ol>
+  <li>On <a href="https://github.com/trazhub/cloud-drive">GitHub</a>, click <b>Code</b>, then <b>Download ZIP</b>, and unzip it anywhere.</li>
+  <li>Double-click <code>Cloud Drive.vbs</code>.</li>
+  <li>In the app, click <b>Install missing</b> if rclone or WinFsp are missing.</li>
+</ol>
+<p>The app is fully portable: everything it stores lives in a <code>data</code> folder next to it.
+To use a specific rclone build, put <code>rclone.exe</code> in a <code>bin</code> folder next to the app.</p>
+
+<h2>Uninstall</h2>
+<ol>
+  <li>In the app, untick <b>Start with Windows</b>.</li>
+  <li>Right-click the tray icon and choose <b>Exit</b>. Wait for uploads to finish first.</li>
+  <li>Delete <code>%LOCALAPPDATA%\CloudDrive</code> (or your unzipped folder) and the <b>Cloud Drive</b> Start Menu shortcut.</li>
+  <li>Optional: uninstall rclone and WinFsp from <i>Settings, then Apps</i>.</li>
+</ol>
+<div class="note"><p>Uninstalling never deletes anything in your cloud storage. Only the local cache and sign-in are removed.</p></div>
+<nav class="pager"><span></span><a class="next" href="getting-started.html"><small>Next</small>Getting started</a></nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Cloud Drive &middot; MIT License &middot; built on <a href="https://rclone.org">rclone</a> and <a href="https://winfsp.dev">WinFsp</a></span>
+    <span><a href="https://github.com/trazhub/cloud-drive/edit/main/website/pages/install.html">Edit this page</a> &middot; <a href="https://github.com/trazhub/cloud-drive/issues">Report an issue</a></span>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

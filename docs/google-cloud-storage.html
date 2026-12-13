@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Cloud Storage &middot; Cloud Drive</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#1a73e8"><circle cx="9" cy="20" r="7"/><circle cx="16.5" cy="13.5" r="8.5"/><circle cx="23" cy="18" r="7"/><rect x="9" y="18" width="14" height="9"/></g><rect x="10" y="21" width="12" height="3" rx="1.5" fill="#fff"/></svg> Cloud Drive</a>
+    <nav class="nav">
+      <a href="install.html">Install</a>
+      <a class="active" href="getting-started.html">Docs</a>
+      <a class="hide-sm" href="faq.html">FAQ</a>
+      <a href="https://github.com/trazhub/cloud-drive">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="sidebar">
+      <h4>Start</h4>
+      <ul>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="getting-started.html">Getting started</a></li>
+</ul>
+      <h4>Storage</h4>
+      <ul>
+        <li><a href="google-drive.html">Google Drive</a></li>
+        <li><a href="cloudflare-r2.html">Cloudflare R2</a></li>
+        <li><a class="active" href="google-cloud-storage.html">Google Cloud Storage</a></li>
+</ul>
+      <h4>Using it</h4>
+      <ul>
+        <li><a href="multiple-drives.html">Multiple drives</a></li>
+        <li><a href="performance.html">Performance & tuning</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+</ul>
+      <h4>Help</h4>
+      <ul>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contributing.html">Contributing</a></li>
+      </ul>
+  </aside>
+  <main class="content">
+<h1>Google Cloud Storage</h1>
+<p class="subtitle">Mount a GCS bucket as a drive.</p>
+
+<h2>Connect</h2>
+<ol>
+  <li>Create a bucket in the <a href="https://console.cloud.google.com/storage/browser">Cloud Storage console</a> if you don't have one.</li>
+  <li>In the app, select <b>Google Cloud Storage</b> and enter the <b>bucket name</b>.</li>
+  <li>Optional but recommended: paste your own <b>client ID and secret</b>. They're created as described in <a href="google-drive.html#create-your-client-id">Google Drive</a>, except that you don't need to enable the Drive API.</li>
+  <li>Click <b>Connect account</b> and sign in with a Google account that has access to the bucket.</li>
+</ol>
+<p>The app connects with <i>uniform bucket-level access</i> (<code>bucket_policy_only</code>), the default for new buckets.</p>
+
+<h2>How it reads</h2>
+<p>GCS has generous API limits, so it uses the same fast mode as Google Drive with your own ID: 4 parallel streams of 8&nbsp;MB.
+Folder listings refresh every 5 minutes.</p>
+
+<h2>Costs</h2>
+<p>Unlike Google Drive, GCS charges for <b>downloads</b> (network egress) and per request. A heavily used drive with a small cache can cost more than you expect.
+Give the cache plenty of room so files are downloaded once. See <a href="https://cloud.google.com/storage/pricing">GCS pricing</a>.</p>
+<nav class="pager"><a href="cloudflare-r2.html"><small>Previous</small>Cloudflare R2</a><a class="next" href="multiple-drives.html"><small>Next</small>Multiple drives</a></nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Cloud Drive &middot; MIT License &middot; built on <a href="https://rclone.org">rclone</a> and <a href="https://winfsp.dev">WinFsp</a></span>
+    <span><a href="https://github.com/trazhub/cloud-drive/edit/main/website/pages/google-cloud-storage.html">Edit this page</a> &middot; <a href="https://github.com/trazhub/cloud-drive/issues">Report an issue</a></span>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

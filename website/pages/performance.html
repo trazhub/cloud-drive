@@ -1,0 +1,57 @@
+<h1>Performance &amp; tuning</h1>
+<p class="subtitle">What makes a cloud drive feel slow, and the settings Cloud Drive uses to fix it.</p>
+
+<h2>Results</h2>
+<p>Measured on Google Drive with your own client ID, on a 250&nbsp;Mbps connection, before and after the tuning:</p>
+<table>
+  <tr><th>Test</th><th>Before</th><th>After</th></tr>
+  <tr><td>Opening a file</td><td>3–16 s</td><td><b>under 1 s</b></td></tr>
+  <tr><td>First 1&nbsp;MB of a file that isn't cached</td><td>up to 30 s</td><td><b>1–3.5 s</b></td></tr>
+  <tr><td>Video playback, part not cached</td><td>8–11 MB/s, starts after 3–11 s</td><td><b>11–13 MB/s, starts after about 2 s</b></td></tr>
+  <tr><td>A file you've opened before</td><td colspan="2">0.03 s (read from the local cache)</td></tr>
+</table>
+
+<h2>The four fixes</h2>
+
+<h3>1. Network-drive mode</h3>
+<p>When a drive looks like a local disk, Windows Defender scans each file <i>when it's opened</i> and holds the open until the scan finishes.
+For a cloud file, that means downloading it first, so every open took 3–16 seconds.
+Mounting as a network drive (<code>--network-mode</code>) changes how Windows treats it, and opens now return immediately.
+That's also why the drive appears under <i>Network locations</i> and deletes skip the Recycle Bin.</p>
+
+<h3>2. Small read pieces</h3>
+<p>rclone downloads big files in parallel pieces (<code>--vfs-read-chunk-streams</code>). A piece returns <b>no data until it has fully arrived</b>.
+With 64&nbsp;MB pieces, an app reading the first 4&nbsp;KB of a zip waited for 64&nbsp;MB, which took 30 seconds in tests.
+Cloud Drive uses <b>8&nbsp;MB pieces</b>, so data starts in about 2 seconds while the parallel streams still fill your connection.</p>
+
+<h3>3. Right number of streams</h3>
+<table>
+  <tr><th>Storage</th><th>Streams</th><th>Why</th></tr>
+  <tr><td>Google Drive, shared client ID</td><td>1 (growing pieces)</td><td>Parallel requests trigger Google's rate limit on the shared ID</td></tr>
+  <tr><td>Google Drive, own ID / GCS</td><td>4 × 8&nbsp;MB</td><td>Best measured result. 8 or 16 streams were no faster, because Google limits each file</td></tr>
+  <tr><td>Cloudflare R2</td><td>8 × 8&nbsp;MB</td><td>No per-user rate limit, so requests are cheap</td></tr>
+</table>
+
+<h3>4. Modest read-ahead</h3>
+<p>Read-ahead downloads beyond what the app asked for. Too much of it hurts: after you jump to another point in a video, a 512&nbsp;MB read-ahead keeps downloading the <i>old</i> position and starves the new one.
+Cloud Drive uses 128&nbsp;MB (64&nbsp;MB on the shared Google ID).</p>
+
+<h2>Other settings</h2>
+<table>
+  <tr><th>Setting</th><th>Value</th><th>Effect</th></tr>
+  <tr><td>VFS cache mode</td><td>full</td><td>Every file is cached on disk, partially or completely, and reads after that come from your SSD</td></tr>
+  <tr><td>Write-back</td><td>5 s</td><td>Saves finish instantly, and the upload starts 5 seconds after the file is closed</td></tr>
+  <tr><td>Directory cache</td><td>1000 h (Drive)</td><td>Folders open instantly. Changes are picked up by polling every 15 s</td></tr>
+  <tr><td>Cache max age</td><td>1 year</td><td>Cached files are only removed when the size limit is reached</td></tr>
+  <tr><td>Min free space</td><td>10 GB</td><td>The cache never fills your disk</td></tr>
+  <tr><td>Google pacer</td><td>10 ms, burst 200</td><td>With your own ID, API calls go out much faster than rclone's default</td></tr>
+  <tr><td>Retries (shared ID)</td><td>2</td><td>Fails fast instead of freezing Explorer for over a minute</td></tr>
+</table>
+<p>All of this is in the <code>Get-MountArgs</code> function of <a href="https://github.com/trazhub/cloud-drive/blob/main/CloudDrive.ps1">CloudDrive.ps1</a>.</p>
+
+<h2>What limits your speed</h2>
+<ul>
+  <li><b>Your connection:</b> 250&nbsp;Mbps is about 30&nbsp;MB/s at most.</li>
+  <li><b>The provider:</b> Google Drive serves about 10–13&nbsp;MB/s per file. Some files are throttled much more on Google's side (you can check by downloading them in the browser).</li>
+  <li><b>Your cache disk:</b> on an HDD, cached reads and writes are limited by the disk.</li>
+</ul>

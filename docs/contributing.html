@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contributing &middot; Cloud Drive</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#1a73e8"><circle cx="9" cy="20" r="7"/><circle cx="16.5" cy="13.5" r="8.5"/><circle cx="23" cy="18" r="7"/><rect x="9" y="18" width="14" height="9"/></g><rect x="10" y="21" width="12" height="3" rx="1.5" fill="#fff"/></svg> Cloud Drive</a>
+    <nav class="nav">
+      <a href="install.html">Install</a>
+      <a class="active" href="getting-started.html">Docs</a>
+      <a class="hide-sm" href="faq.html">FAQ</a>
+      <a href="https://github.com/trazhub/cloud-drive">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="sidebar">
+      <h4>Start</h4>
+      <ul>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="getting-started.html">Getting started</a></li>
+</ul>
+      <h4>Storage</h4>
+      <ul>
+        <li><a href="google-drive.html">Google Drive</a></li>
+        <li><a href="cloudflare-r2.html">Cloudflare R2</a></li>
+        <li><a href="google-cloud-storage.html">Google Cloud Storage</a></li>
+</ul>
+      <h4>Using it</h4>
+      <ul>
+        <li><a href="multiple-drives.html">Multiple drives</a></li>
+        <li><a href="performance.html">Performance & tuning</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+</ul>
+      <h4>Help</h4>
+      <ul>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a class="active" href="contributing.html">Contributing</a></li>
+      </ul>
+  </aside>
+  <main class="content">
+<h1>Contributing</h1>
+<p class="subtitle">Bug reports, ideas and pull requests are welcome.</p>
+
+<h2>Project layout</h2>
+<table>
+  <tr><th>Path</th><th>What it is</th></tr>
+  <tr><td><code>CloudDrive.ps1</code></td><td>The whole app: WinForms UI, settings, rclone arguments and the status timer</td></tr>
+  <tr><td><code>Cloud Drive.vbs</code>, <code>Cloud Drive R2.vbs</code></td><td>Launchers that start the app without a console window, one per profile</td></tr>
+  <tr><td><code>install.ps1</code></td><td>The <code>irm | iex</code> installer and updater</td></tr>
+  <tr><td><code>docs/</code></td><td>This website, served by GitHub Pages</td></tr>
+  <tr><td><code>website/pages/</code>, <code>website/build.ps1</code></td><td>Source of the docs pages. The build script wraps them in the shared layout and writes them to <code>docs/</code></td></tr>
+</table>
+
+<h2>Ground rules</h2>
+<ul>
+  <li>The app must run on a <b>stock Windows 10/11</b>: Windows PowerShell 5.1, no extra modules, no build step.</li>
+  <li>Never commit anything from <code>data*</code> folders. They hold tokens and keys, and <code>.gitignore</code> excludes them.</li>
+  <li>Performance changes should come with measurements (time to open, time to first byte, MB/s) before and after.</li>
+</ul>
+
+<h2>Develop</h2>
+<pre><code>git clone https://github.com/trazhub/cloud-drive
+cd cloud-drive
+wscript "Cloud Drive.vbs"</code></pre>
+<p>Check that the script still parses before you open a pull request:</p>
+<pre><code>$e = $null
+$null = [System.Management.Automation.Language.Parser]::ParseFile("$PWD\CloudDrive.ps1", [ref]$null, [ref]$e)
+$e</code></pre>
+
+<h2>Edit the website</h2>
+<ol>
+  <li>Edit a page in <code>website/pages/</code>, or the home page at <code>docs/index.html</code>.</li>
+  <li>Run <code>powershell -File website\build.ps1</code>.</li>
+  <li>Commit both the source and the generated <code>docs/</code> files.</li>
+</ol>
+<p>Each docs page has an <b>Edit this page</b> link in the footer.</p>
+
+<h2>Ideas</h2>
+<ul>
+  <li>More backends: OneDrive, Dropbox, Backblaze B2, generic S3</li>
+  <li>Google shared drive picker</li>
+  <li>Store secrets with Windows DPAPI instead of plain text</li>
+  <li>A signed single-file build</li>
+</ul>
+<nav class="pager"><a href="faq.html"><small>Previous</small>FAQ</a><span></span></nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Cloud Drive &middot; MIT License &middot; built on <a href="https://rclone.org">rclone</a> and <a href="https://winfsp.dev">WinFsp</a></span>
+    <span><a href="https://github.com/trazhub/cloud-drive/edit/main/website/pages/contributing.html">Edit this page</a> &middot; <a href="https://github.com/trazhub/cloud-drive/issues">Report an issue</a></span>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

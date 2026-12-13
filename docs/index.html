@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Drive: your cloud storage as a fast Windows drive</title>
+<meta name="description" content="Free, open-source Windows app that mounts Google Drive, Google Cloud Storage or Cloudflare R2 as a real drive letter, tuned for fast file opens and video streaming.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#1a73e8"><circle cx="9" cy="20" r="7"/><circle cx="16.5" cy="13.5" r="8.5"/><circle cx="23" cy="18" r="7"/><rect x="9" y="18" width="14" height="9"/></g><rect x="10" y="21" width="12" height="3" rx="1.5" fill="#fff"/></svg>Cloud Drive</a>
+    <nav class="nav">
+      <a href="install.html">Install</a>
+      <a href="getting-started.html">Docs</a>
+      <a class="hide-sm" href="faq.html">FAQ</a>
+      <a href="https://github.com/trazhub/cloud-drive">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <h1>Your cloud storage,<br><span>as a real Windows drive.</span></h1>
+    <p class="lead">Cloud Drive mounts Google Drive, Google Cloud Storage or Cloudflare R2 as a drive letter.
+      Every program can open, stream and save files on it like a normal disk. It's tuned so files open
+      in under a second.</p>
+    <div class="actions">
+      <a class="btn primary" href="install.html">Install for Windows</a>
+      <a class="btn" href="https://github.com/trazhub/cloud-drive">View on GitHub</a>
+    </div>
+    <pre><code>irm https://raw.githubusercontent.com/trazhub/cloud-drive/main/install.ps1 | iex</code></pre>
+    <p class="hint">Paste into PowerShell. No admin needed. Free and open source (MIT).</p>
+  </div>
+
+  <section class="soft">
+    <div class="wrap">
+      <h2 class="section-title">Feels like a local disk</h2>
+      <p class="section-sub">A small tray app that sets up rclone and WinFsp for you, with settings measured on real connections.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div>
+          <h3>Instant file opens</h3>
+          <p>Network-drive mode and small 8&nbsp;MB read pieces cut file opens from 3–16 seconds to under one.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20"/></svg></div>
+          <h3>Stream video</h3>
+          <p>Parallel downloads start playback in about two seconds, and seeking stays responsive.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg></div>
+          <h3>Local cache</h3>
+          <p>Files you have opened once read from your SSD at full speed. You choose the size and location.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m0 0-5 5m5-5 5 5"/><path d="M4 20h16"/></svg></div>
+          <h3>Instant saves</h3>
+          <p>Saving finishes right away, and uploads happen in the background. The app shows what's still uploading.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.6 6.8-3.2m-6.8 6 6.8 3.2"/></svg></div>
+          <h3>Several drives</h3>
+          <p>Run Google Drive on G: and Cloudflare R2 on R: side by side. Each drive has its own account, settings and cache.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3>Private by design</h3>
+          <p>No accounts, servers or telemetry. Your keys stay on your PC, and the app only talks to your storage provider.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="section-title">Measured, not guessed</h2>
+      <p class="section-sub">Google Drive with your own client ID, on a 250&nbsp;Mbps connection.</p>
+      <div class="stats">
+        <div class="stat"><b>&lt; 1 s</b><span>to open a file (was 3–16 s)</span></div>
+        <div class="stat"><b>~2 s</b><span>to the first data of a new file</span></div>
+        <div class="stat"><b>11–13 MB/s</b><span>video streaming from Google Drive</span></div>
+        <div class="stat"><b>0.03 s</b><span>to open a file that's already cached</span></div>
+      </div>
+      <p class="section-sub" style="margin-top:28px"><a href="performance.html">How the tuning works &rarr;</a></p>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <h2 class="section-title">How it works</h2>
+      <p class="section-sub">Cloud Drive is the friendly front end. The heavy lifting is done by two proven open-source projects.</p>
+      <div class="flow">
+        <div class="node"><b>Your apps</b><span>Explorer, VLC, Office…</span></div>
+        <div class="arrow">&rarr;</div>
+        <div class="node"><b>WinFsp</b><span>Windows drive driver</span></div>
+        <div class="arrow">&rarr;</div>
+        <div class="node"><b>rclone mount</b><span>cache + parallel reads</span></div>
+        <div class="arrow">&rarr;</div>
+        <div class="node"><b>Your cloud</b><span>Drive · GCS · R2</span></div>
+      </div>
+      <p class="section-sub" style="margin-top:28px">The Cloud Drive tray app installs both, handles sign-in, picks the settings and shows live status.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="section-title">Up and running in three steps</h2>
+      <p class="section-sub">&nbsp;</p>
+      <div class="steps">
+        <div class="card"><h3>Install</h3><p>Run the one-line command. It installs the app and also rclone and WinFsp if you don't have them.</p></div>
+        <div class="card"><h3>Connect</h3><p>Pick Google Drive, Cloud Storage or R2 and sign in. For Google Drive, add your own client ID; it takes 5 minutes.</p></div>
+        <div class="card"><h3>Mount</h3><p>Choose a drive letter and cache, then click <em>Mount drive</em>. It can start with Windows.</p></div>
+      </div>
+      <p class="section-sub" style="margin-top:32px"><a class="btn primary" href="getting-started.html">Read the guide</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Cloud Drive · MIT License · built on <a href="https://rclone.org">rclone</a> and <a href="https://winfsp.dev">WinFsp</a></span>
+    <span><a href="https://github.com/trazhub/cloud-drive">GitHub</a> · <a href="https://github.com/trazhub/cloud-drive/issues">Report an issue</a></span>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

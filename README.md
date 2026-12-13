@@ -2,6 +2,8 @@
 
 A small Windows tray app that mounts cloud storage as a real drive letter, tuned for speed.
 It supports **Google Drive**, **Google Cloud Storage** buckets and **Cloudflare R2**.
+
+**Website and docs:** https://trazhub.github.io/cloud-drive/
 Every program can then use the drive like a normal disk: Explorer, video players, editors, games.
 
 It is a friendly front end for [rclone](https://rclone.org) (the engine) and

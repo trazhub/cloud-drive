@@ -3,5 +3,8 @@ data/
 data-*/
 *.log
 
+# Local editor/agent settings
+.claude/
+
 # Optional bundled rclone binary
 bin/

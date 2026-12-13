@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started &middot; Cloud Drive</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#1a73e8"><circle cx="9" cy="20" r="7"/><circle cx="16.5" cy="13.5" r="8.5"/><circle cx="23" cy="18" r="7"/><rect x="9" y="18" width="14" height="9"/></g><rect x="10" y="21" width="12" height="3" rx="1.5" fill="#fff"/></svg> Cloud Drive</a>
+    <nav class="nav">
+      <a href="install.html">Install</a>
+      <a class="active" href="getting-started.html">Docs</a>
+      <a class="hide-sm" href="faq.html">FAQ</a>
+      <a href="https://github.com/trazhub/cloud-drive">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="sidebar">
+      <h4>Start</h4>
+      <ul>
+        <li><a href="install.html">Install</a></li>
+        <li><a class="active" href="getting-started.html">Getting started</a></li>
+</ul>
+      <h4>Storage</h4>
+      <ul>
+        <li><a href="google-drive.html">Google Drive</a></li>
+        <li><a href="cloudflare-r2.html">Cloudflare R2</a></li>
+        <li><a href="google-cloud-storage.html">Google Cloud Storage</a></li>
+</ul>
+      <h4>Using it</h4>
+      <ul>
+        <li><a href="multiple-drives.html">Multiple drives</a></li>
+        <li><a href="performance.html">Performance & tuning</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+</ul>
+      <h4>Help</h4>
+      <ul>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contributing.html">Contributing</a></li>
+      </ul>
+  </aside>
+  <main class="content">
+<h1>Getting started</h1>
+<p class="subtitle">From a fresh install to a mounted drive in about five minutes.</p>
+
+<p>Open <b>Cloud Drive</b> from the Start Menu. The window has three numbered steps, and you go through them once.</p>
+
+<h2>1. Required software</h2>
+<p>The app checks for <b>rclone</b> and <b>WinFsp</b>. Both show <span style="color:var(--ok)">installed</span> if you used the one-line installer.
+If either says <b>MISSING</b>, click <b>Install missing</b> and approve the prompts.</p>
+
+<h2>2. Storage account</h2>
+<p>Pick where your files live:</p>
+<table>
+  <tr><th>Option</th><th>What you need</th><th>Guide</th></tr>
+  <tr><td>Google Drive</td><td>A Google account. Your own client ID is strongly recommended.</td><td><a href="google-drive.html">Google Drive</a></td></tr>
+  <tr><td>Google Cloud Storage</td><td>A bucket in a Google Cloud project</td><td><a href="google-cloud-storage.html">Google Cloud Storage</a></td></tr>
+  <tr><td>Cloudflare R2</td><td>A bucket, your account ID and an R2 API token</td><td><a href="cloudflare-r2.html">Cloudflare R2</a></td></tr>
+</table>
+<p>Fill in the fields and click <b>Connect account</b> (<b>Connect R2</b> for R2). The line under the button turns green: <i>Connected.</i></p>
+
+<h2>3. Drive settings</h2>
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td>Drive letter</td><td>The letter the drive appears as, for example <code>G:</code>. Only free letters are listed.</td></tr>
+  <tr><td>Name</td><td>The label shown in File Explorer.</td></tr>
+  <tr><td>Cache folder</td><td>Where downloaded and not-yet-uploaded files are kept. Use a fast disk (SSD).</td></tr>
+  <tr><td>Cache size (GB)</td><td>Upper limit for the cache. The oldest files are removed first. The app always leaves 10&nbsp;GB of free space on that disk.</td></tr>
+  <tr><td>Start with Windows</td><td>Starts the app hidden in the tray when you sign in to Windows.</td></tr>
+  <tr><td>Mount automatically</td><td>Mounts the drive as soon as the app opens.</td></tr>
+</table>
+<p>Click <b>Mount drive</b>. After a few seconds the status shows <b>Mounted as G:</b>, and the tray icon turns blue.
+Click <b>Open drive</b>, or find it in File Explorer under <i>This PC, then Network locations</i>.</p>
+
+<h2>Everyday use</h2>
+<ul>
+  <li><b>Closing the window</b> keeps the app running in the tray. Double-click the cloud icon to open it again.</li>
+  <li><b>Status box:</b> shows live transfer speed, cache use and pending uploads.</li>
+  <li><b>Quitting:</b> right-click the tray icon and choose <b>Exit</b>. If files are still uploading, the app asks first. Pending uploads are kept on disk and finish the next time you mount.</li>
+  <li><b>View log:</b> opens the rclone log if something goes wrong.</li>
+</ul>
+
+<div class="warn"><p><b>Deleting files:</b> because it's a network drive, deleted files skip the Windows Recycle Bin. They still go to your cloud's own trash where it has one (Google Drive keeps them for 30 days).</p></div>
+<nav class="pager"><a href="install.html"><small>Previous</small>Install</a><a class="next" href="google-drive.html"><small>Next</small>Google Drive</a></nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Cloud Drive &middot; MIT License &middot; built on <a href="https://rclone.org">rclone</a> and <a href="https://winfsp.dev">WinFsp</a></span>
+    <span><a href="https://github.com/trazhub/cloud-drive/edit/main/website/pages/getting-started.html">Edit this page</a> &middot; <a href="https://github.com/trazhub/cloud-drive/issues">Report an issue</a></span>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<h1>FAQ</h1>
+<p class="subtitle">Quick answers.</p>
+
+<h3>Is it free?</h3>
+<p>Yes. Cloud Drive, rclone and WinFsp are all free and open source. You only pay your storage provider, if anything.</p>
+
+<h3>How is this different from Google Drive for desktop?</h3>
+<p>Google's app works well for Google Drive. Cloud Drive also mounts <b>Cloudflare R2</b> and <b>Google Cloud Storage</b>,
+lets you put the cache on any disk with any size, can run several drives at once, and is open source. It's a thin layer over rclone, so you can see exactly what it does.</p>
+
+<h3>Does it download my whole Drive?</h3>
+<p>No. Only files you open are downloaded, and only the parts that are read. A cache keeps them on disk up to the size you set.</p>
+
+<h3>Can I use files offline?</h3>
+<p>Partly. Files in the cache can be read while offline, but folder browsing and new files need a connection. It's not a sync app.</p>
+
+<h3>Where are my passwords stored?</h3>
+<p>In the <code>data</code> folder next to the app, readable only by your Windows account. See <a href="how-it-works.html#security">Security</a>.</p>
+
+<h3>Is my data sent anywhere else?</h3>
+<p>No. There's no telemetry and no Cloud Drive server. Traffic goes directly between your PC and your storage provider.</p>
+
+<h3>Does it need administrator rights?</h3>
+<p>Only once, to install the WinFsp driver. The app itself runs as your normal user.</p>
+
+<h3>Why does the drive show under "Network locations"?</h3>
+<p>That's deliberate. Mounting as a network drive stops Windows from scanning each file on open, which made opens 10× faster. See <a href="performance.html#1-network-drive-mode">Performance</a>.</p>
+
+<h3>Where do deleted files go?</h3>
+<p>To your cloud's trash (Google Drive keeps them for 30 days), not the Windows Recycle Bin. R2 has no trash.</p>
+
+<h3>Can I use other rclone backends (OneDrive, Dropbox, S3, B2…)?</h3>
+<p>Not from the app's UI yet. rclone supports them, and adding a backend is mostly a few lines in <code>Start-Connect</code> and <code>Get-MountArgs</code>.
+<a href="contributing.html">Pull requests are welcome.</a></p>
+
+<h3>macOS or Linux?</h3>
+<p>No. Cloud Drive is Windows-only. On macOS and Linux, use <code>rclone mount</code> directly with the flags from <a href="performance.html">Performance</a>.</p>
+
+<h3>Can games or apps be installed on the drive?</h3>
+<p>Programs can run from it, but anything that does many small random reads (games, databases) is much slower than a local disk until it's fully cached. It's best for media, documents, archives and backups.</p>

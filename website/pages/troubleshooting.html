@@ -1,0 +1,61 @@
+<h1>Troubleshooting</h1>
+<p class="subtitle">Common problems and how to fix them. Click <b>View log</b> in the app to see what rclone reports.</p>
+
+<details open>
+  <summary>File Explorer freezes or shows "Not responding" on the drive</summary>
+  <p>Almost always the <b>shared Google client ID</b> being rate limited. Look for <code>rateLimitExceeded</code> or <code>Quota exceeded</code> in the log.
+  The app also warns in red: <i>"Google is blocking the shared ID"</i>. Fix: <a href="google-drive.html#create-your-client-id">create your own client ID</a>, unmount, click <b>Connect account</b>, then mount again.</p>
+</details>
+
+<details>
+  <summary>The drive worked, but after about a week nothing loads</summary>
+  <p>Your Google OAuth app is in Testing mode, and Google expires its sign-in after 7 days. Unmount, click <b>Connect account</b>, sign in, then mount again.
+  The log shows <code>invalid_grant</code> or <code>token expired</code>.</p>
+</details>
+
+<details>
+  <summary>Opening files is slow</summary>
+  <ul>
+    <li>Check the drive appears under <i>Network locations</i> in This PC. If it's listed as a local disk, update Cloud Drive (run the install command again).</li>
+    <li>The first open of a file needs a download. Later opens come from the cache. Is your cache big enough?</li>
+    <li>If <i>one specific file</i> is always slow, Google may be throttling it. Download it in the browser: if that's also slow, nothing on your PC can fix it.</li>
+  </ul>
+</details>
+
+<details>
+  <summary>"Drive X: is already in use"</summary>
+  <p>Another drive, USB stick or mapped network share uses that letter. Pick another letter in <b>Drive settings</b>.</p>
+</details>
+
+<details>
+  <summary>"The drive could not be mounted" or "Mounting timed out"</summary>
+  <ul>
+    <li>Make sure WinFsp shows <b>installed</b>. If you just installed it, restart the PC.</li>
+    <li>Check the cache folder exists and is writable, and its disk has more than 10&nbsp;GB free.</li>
+    <li>The error box shows the end of the log. The cause is usually on the last lines.</li>
+  </ul>
+</details>
+
+<details>
+  <summary>Uploads never finish ("upload errors" in Status)</summary>
+  <p>Open the log and search for <code>ERROR</code>. Common causes: the account ran out of storage, the sign-in expired, or the R2 token is read-only.
+  Fix the cause, and the uploads retry automatically. Failed uploads are never deleted from the cache.</p>
+</details>
+
+<details>
+  <summary>An old drive icon stays in This PC after unmounting</summary>
+  <p>Explorer sometimes caches the icon. Press <kbd>F5</kbd> in This PC, or sign out and back in.</p>
+</details>
+
+<details>
+  <summary>"Cloud Drive is already running"</summary>
+  <p>Each profile can run once. Look for the cloud icon in the tray. It may be hidden under the <b>^</b> arrow.</p>
+</details>
+
+<details>
+  <summary>winget isn't found during install</summary>
+  <p>Install <a href="https://apps.microsoft.com/detail/9nblggh4nns1">App Installer</a> from the Microsoft Store. Or install <a href="https://rclone.org/downloads/">rclone</a> and <a href="https://winfsp.dev/rel/">WinFsp</a> by hand, and the app will find them.</p>
+</details>
+
+<h2>Still stuck?</h2>
+<p><a href="https://github.com/trazhub/cloud-drive/issues/new">Open an issue on GitHub</a>. Include the last lines of the log, but <b>remove any tokens or keys</b> first.</p>

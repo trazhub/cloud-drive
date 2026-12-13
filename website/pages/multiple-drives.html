@@ -1,0 +1,21 @@
+<h1>Multiple drives</h1>
+<p class="subtitle">Run several clouds at once, each on its own drive letter.</p>
+
+<p>Each <b>profile</b> is an independent drive with its own account, drive letter, cache, settings, tray icon and log.
+Profiles are chosen by the launcher you start:</p>
+<table>
+  <tr><th>Launcher</th><th>Profile</th><th>Data folder</th><th>Default</th></tr>
+  <tr><td><code>Cloud Drive.vbs</code></td><td>(main)</td><td><code>data\</code></td><td>Google Drive on <code>G:</code></td></tr>
+  <tr><td><code>Cloud Drive R2.vbs</code></td><td><code>r2</code></td><td><code>data-r2\</code></td><td>Cloudflare R2 on <code>R:</code></td></tr>
+</table>
+
+<h2>Add another profile</h2>
+<ol>
+  <li>In the app folder (<code>%LOCALAPPDATA%\CloudDrive</code> if you used the installer), copy <code>Cloud Drive.vbs</code>.</li>
+  <li>Rename the copy, for example <code>Cloud Drive Work.vbs</code>.</li>
+  <li>Open it in Notepad and change the line <code>PROFILE = ""</code> to <code>PROFILE = "work"</code>. Use letters, digits, <code>-</code> and <code>_</code> only.</li>
+  <li>Double-click it. A new window titled <b>Cloud Drive WORK</b> opens with its own empty settings in <code>data-work\</code>.</li>
+</ol>
+<p>Each profile remembers its own <b>Start with Windows</b> choice, so you can auto-start any combination.</p>
+
+<div class="warn"><p>Don't point two profiles at the same drive letter or the same cache folder.</p></div>

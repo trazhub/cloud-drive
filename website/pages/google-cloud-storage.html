@@ -1,0 +1,19 @@
+<h1>Google Cloud Storage</h1>
+<p class="subtitle">Mount a GCS bucket as a drive.</p>
+
+<h2>Connect</h2>
+<ol>
+  <li>Create a bucket in the <a href="https://console.cloud.google.com/storage/browser">Cloud Storage console</a> if you don't have one.</li>
+  <li>In the app, select <b>Google Cloud Storage</b> and enter the <b>bucket name</b>.</li>
+  <li>Optional but recommended: paste your own <b>client ID and secret</b>. They're created as described in <a href="google-drive.html#create-your-client-id">Google Drive</a>, except that you don't need to enable the Drive API.</li>
+  <li>Click <b>Connect account</b> and sign in with a Google account that has access to the bucket.</li>
+</ol>
+<p>The app connects with <i>uniform bucket-level access</i> (<code>bucket_policy_only</code>), the default for new buckets.</p>
+
+<h2>How it reads</h2>
+<p>GCS has generous API limits, so it uses the same fast mode as Google Drive with your own ID: 4 parallel streams of 8&nbsp;MB.
+Folder listings refresh every 5 minutes.</p>
+
+<h2>Costs</h2>
+<p>Unlike Google Drive, GCS charges for <b>downloads</b> (network egress) and per request. A heavily used drive with a small cache can cost more than you expect.
+Give the cache plenty of room so files are downloaded once. See <a href="https://cloud.google.com/storage/pricing">GCS pricing</a>.</p>
