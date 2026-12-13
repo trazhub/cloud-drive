@@ -21,12 +21,23 @@ Windows and showing upload status.
 
 ## Install
 
-1. Download this repository (**Code, then Download ZIP**) and unzip it anywhere, for example
-   `C:\Apps\CloudDrive`. Or run `git clone`.
-2. Double-click **`Cloud Drive.vbs`**.
+Open **PowerShell** (no admin needed) and run:
 
-The app is portable: its settings, sign-in and cache live in a `data\` folder next to it.
-To uninstall, untick *Start with Windows*, exit the app from the tray and delete the folder.
+```powershell
+irm https://raw.githubusercontent.com/trazhub/cloud-drive/main/install.ps1 | iex
+```
+
+This installs the app to `%LOCALAPPDATA%\CloudDrive` and installs rclone and WinFsp with winget if
+they are missing (WinFsp shows one admin prompt). It also adds **Cloud Drive** to the Start Menu
+and starts the app. Run the same command again to **update**: your settings, sign-in and cache
+are kept. You can read [install.ps1](install.ps1) before you run it.
+
+**Manual install:** download this repository (**Code, then Download ZIP**), unzip it anywhere and
+double-click **`Cloud Drive.vbs`**. The app is portable: its settings, sign-in and cache live in a
+`data\` folder next to it.
+
+**Uninstall:** untick *Start with Windows*, exit the app from the tray, then delete
+`%LOCALAPPDATA%\CloudDrive` (or your unzipped folder) and the Start Menu shortcut.
 
 ## First-time setup
 
