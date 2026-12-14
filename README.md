@@ -45,10 +45,11 @@ double-click **`Cloud Drive.vbs`**. The app is portable: its settings, sign-in a
 
 1. **Required software:** click *Install missing*. This installs rclone and WinFsp with winget.
 2. **Storage account:** pick your storage and connect it.
-   - **Google Drive:** click *Connect account* and sign in in the browser.
-     **Use your own Google client ID.** rclone's built-in ID is shared by every rclone user, and
-     Google throttles it so much ("rate limit exceeded") that even folder listings can hang
-     File Explorer. To make your own:
+   - **Google Drive:** you need your own Google client ID (free, about 5 minutes), then click
+     *Connect account* and sign in in the browser. rclone's built-in ID is shared by every rclone
+     user: Google often refuses sign-ins with it ("This app has reached its sign-in rate limit",
+     `Error 403: rate_limit_exceeded`) and throttles it so much that folder listings hang File
+     Explorer, so the app no longer uses it. To make your own:
      1. Go to [console.cloud.google.com](https://console.cloud.google.com) and create a project.
      2. *APIs & Services, then Library:* enable the **Google Drive API**.
      3. *OAuth consent screen:* choose **External** and add your own Google account as a **test user**.
@@ -57,7 +58,8 @@ double-click **`Cloud Drive.vbs`**. The app is portable: its settings, sign-in a
         click *Connect account* again when the drive stops working.
      4. *Credentials, then Create credentials, then OAuth client ID:* choose **Desktop app**.
      5. Paste the client ID and secret into the app, then click *Connect account*.
-   - **Google Cloud Storage:** enter the bucket name, then click *Connect account*.
+   - **Google Cloud Storage:** enter the bucket name and your own client ID (made the same way,
+     with the Cloud Storage API enabled), then click *Connect account*.
    - **Cloudflare R2:** in the Cloudflare dashboard, open R2 and create a bucket. Then open
      *Manage R2 API Tokens* and create a token with *Object Read & Write* for that bucket.
      Paste the bucket name, your **Account ID**, the **Access Key ID** and the
@@ -79,7 +81,6 @@ next to the main drive. To make another one, copy a launcher, rename it and chan
 
 | Storage | How it reads |
 |---|---|
-| Google Drive, shared client ID | 1 stream, 64 MB read-ahead (avoids Google's rate limiting) |
 | Google Drive with your own ID, or GCS | 4 parallel streams of 8 MB pieces, 128 MB read-ahead |
 | Cloudflare R2 | 8 parallel streams of 8 MB pieces, 128 MB read-ahead (R2 has no rate limit) |
 
@@ -118,6 +119,9 @@ rclone's own config. They are listed in `.gitignore`, so they are never committe
 
 ## Troubleshooting
 
+- **"This app has reached its sign-in rate limit" / `Error 403: rate_limit_exceeded` when
+  signing in:** the sign-in used rclone's shared client ID. Update Cloud Drive (run the install
+  command again), create your own client ID (see above), paste it in and click *Connect account*.
 - **Explorer hangs or "Quota exceeded" in the log:** you are on the shared Google client ID. Add
   your own client ID (see above) and click *Connect account*.
 - **The drive stopped working after about a week:** your OAuth app is in Testing mode. Click

@@ -27,7 +27,7 @@ $ConnectLog   = Join-Path $DataDir 'connect.log'
 $RemoteName   = 'clouddrive'
 $RcPort       = if ($ProfileName) { 55721 + ((($ProfileName.ToCharArray() | ForEach-Object { [int]$_ }) | Measure-Object -Sum).Sum % 200) } else { 55720 }
 $RcUser       = 'clouddrive'
-$HelpUrl      = 'https://rclone.org/drive/#making-your-own-client-id'
+$HelpUrl      = 'https://trazhub.github.io/cloud-drive/google-drive.html#create-your-client-id'
 $R2HelpUrl    = 'https://developers.cloudflare.com/r2/api/tokens/'
 
 $createdNew = $false
@@ -294,7 +294,7 @@ $rbR2    = Add-Ctl $grpAcct 'RadioButton' 330 22 -Text 'Cloudflare R2'
 $null    = Add-Ctl $grpAcct 'Label' 12 54 -Text 'Bucket name:'
 $txtBucket = Add-Ctl $grpAcct 'TextBox' 140 51 328
 # Google fields
-$lblCid  = Add-Ctl $grpAcct 'Label' 12 82 -Text 'Client ID (optional):'
+$lblCid  = Add-Ctl $grpAcct 'Label' 12 82 -Text 'Client ID:'
 $txtCid  = Add-Ctl $grpAcct 'TextBox' 140 79 328
 $lblCs   = Add-Ctl $grpAcct 'Label' 12 110 -Text 'Client secret:'
 $txtCs   = Add-Ctl $grpAcct 'TextBox' 140 107 328
@@ -307,7 +307,7 @@ $txtAk   = Add-Ctl $grpAcct 'TextBox' 140 107 328
 $lblSk   = Add-Ctl $grpAcct 'Label' 12 138 -Text 'Secret access key:'
 $txtSk   = Add-Ctl $grpAcct 'TextBox' 140 135 328
 $txtSk.UseSystemPasswordChar = $true
-$lnkHelp = Add-Ctl $grpAcct 'LinkLabel' 12 174 -Text 'Own client ID = much faster. How to get one'
+$lnkHelp = Add-Ctl $grpAcct 'LinkLabel' 12 174 -Text 'How to create your client ID (required)'
 $btnConnect = Add-Ctl $grpAcct 'Button' 320 168 148 30 'Connect account'
 $lblConn = Add-Ctl $grpAcct 'Label' 12 202 456 -Text ''
 
@@ -403,7 +403,7 @@ function Update-Ui {
     $txtBucket.Enabled = $rbGcs.Checked -or $isR2
     foreach ($c in @($lblCid, $txtCid, $lblCs, $txtCs)) { $c.Visible = -not $isR2 }
     foreach ($c in @($lblAcct, $txtAcct, $lblAk, $txtAk, $lblSk, $txtSk)) { $c.Visible = $isR2 }
-    $lnkHelp.Text = if ($isR2) { 'How to create an R2 API token' } else { 'Own client ID = much faster. How to get one' }
+    $lnkHelp.Text = if ($isR2) { 'How to create an R2 API token' } else { 'How to create your client ID (required)' }
     $btnConnect.Text = if ($isR2) { 'Connect R2' } else { 'Connect account' }
     $grpAcct.Enabled = -not $busy -and -not $script:ConnectProc
     $grpDrive.Enabled = -not $busy
@@ -457,7 +457,18 @@ function Start-Connect {
     $S = $script:S
     if (-not $script:Rclone) { Show-Error 'Install rclone first (step 1).'; return }
     if ($S.Backend -ne 'drive' -and -not $S.Bucket) { Show-Error 'Enter the name of your bucket.'; return }
-    if ($S.Backend -ne 'r2' -and $S.ClientId -and -not $S.ClientSecret) { Show-Error 'Enter the client secret that goes with your client ID.'; return }
+    # rclone's built-in Google client ID is shared by every rclone user. Google
+    # now often refuses sign-ins with it ("Error 403: rate_limit_exceeded",
+    # "This app has reached its sign-in rate limit"), and when sign-in works its
+    # API quota is throttled. So an own client ID is required for Google.
+    if ($S.Backend -ne 'r2' -and -not $S.ClientId) {
+        $r = [System.Windows.Forms.MessageBox]::Show(
+            "Google needs your own client ID and client secret.`n`nrclone's built-in one is shared by everyone, so Google blocks its sign-ins (`"Error 403: rate_limit_exceeded`") and throttles it.`n`nCreating your own takes about 5 minutes and is free. Open the guide now?",
+            'Cloud Drive', 'YesNo', 'Information')
+        if ($r -eq 'Yes') { Start-Process $HelpUrl }
+        return
+    }
+    if ($S.Backend -ne 'r2' -and -not $S.ClientSecret) { Show-Error 'Enter the client secret that goes with your client ID.'; return }
     if ($S.Backend -eq 'r2') {
         # Accept either the bare account ID or the full S3 endpoint URL.
         if ($S.R2AccountId -match '([0-9a-fA-F]{32})') { $S.R2AccountId = $Matches[1].ToLower(); $txtAcct.Text = $S.R2AccountId }

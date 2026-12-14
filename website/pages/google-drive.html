@@ -1,12 +1,12 @@
 <h1>Google Drive</h1>
-<p class="subtitle">Mount your whole Google Drive, including large Google One plans. Use your own client ID for full speed.</p>
+<p class="subtitle">Mount your whole Google Drive, including large Google One plans. You need your own client ID, which is free and takes about five minutes.</p>
 
 <h2>Why you need your own client ID</h2>
 <p>Every app that talks to Google Drive identifies itself with a <b>client ID</b>. rclone has a built-in one, but it's shared by every rclone user in the world.
-Google throttles it heavily. Many requests fail with <code>403 rateLimitExceeded</code>, so even listing a folder can take a minute and freeze File Explorer.</p>
+Google often refuses sign-ins with it (<i>"This app has reached its sign-in rate limit"</i>, <code>Error 403: rate_limit_exceeded</code>), and throttles the rest: many requests fail with <code>403 rateLimitExceeded</code>, so even listing a folder can take a minute and freeze File Explorer.</p>
 <p>Your own client ID gets its own quota, which is far more than one person can use.
 It's free, takes about five minutes, and you only do it once.</p>
-<div class="note"><p>Without your own ID, Cloud Drive still works: it switches to a careful single-stream mode and fails fast so Explorer stays usable. It's much slower, though.</p></div>
+<div class="note"><p>That's why Cloud Drive asks for your own client ID before it signs in to Google. Drives connected with the shared ID by older versions keep working in a careful single-stream mode, but they're much slower. Add your own ID and click <b>Connect account</b> to switch.</p></div>
 
 <h2>Create your client ID</h2>
 <ol>

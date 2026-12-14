@@ -2,6 +2,12 @@
 <p class="subtitle">Common problems and how to fix them. Click <b>View log</b> in the app to see what rclone reports.</p>
 
 <details open>
+  <summary>"This app has reached its sign-in rate limit" (Error 403: rate_limit_exceeded)</summary>
+  <p>Google shows this page when the sign-in uses <b>rclone's shared client ID</b>, which every rclone user shares. Google limits how many people can sign in with it, so the sign-in fails for everyone once the limit is reached.</p>
+  <p>Fix: <a href="google-drive.html#create-your-client-id">create your own client ID</a> (free, about five minutes), paste the client ID and secret into the app, then click <b>Connect account</b>. Current versions of Cloud Drive ask for your own client ID before signing in; to update, run the install command again.</p>
+</details>
+
+<details>
   <summary>File Explorer freezes or shows "Not responding" on the drive</summary>
   <p>Almost always the <b>shared Google client ID</b> being rate limited. Look for <code>rateLimitExceeded</code> or <code>Quota exceeded</code> in the log.
   The app also warns in red: <i>"Google is blocking the shared ID"</i>. Fix: <a href="google-drive.html#create-your-client-id">create your own client ID</a>, unmount, click <b>Connect account</b>, then mount again.</p>
